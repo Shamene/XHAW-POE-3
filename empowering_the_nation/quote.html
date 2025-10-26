@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- -------------------- META & SEO -------------------- -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Calculate your personalized course quote with Empowering the Nation. Choose from a variety of life-changing skills courses, apply discounts, and request a consultant to contact you." />
+  <meta name="keywords" content="Empowering the Nation, Skills Courses, Course Quote, Johannesburg Training, Adult Education, Discounts, VAT, Consultant Contact" />
+  <meta name="author" content="Empowering the Nation" />
+  <title>Calculate Your Quote | Empowering the Nation</title>
+
+  <!-- -------------------- EMBEDDED STYLES -------------------- -->
+  <style>
+  :root {
+    --orange: #ff8a00;   /* site’s gold/orange theme color */
+    --blue: #1F7CD7;
+    --bg: #f7f2ea;
+    --card: #ffffff;
+    --muted: #6b6b6b;
+    --dark: #111214;
+    --border: rgba(0, 0, 0, 0.08);
+  }
+
+  /* -------- BASE STYLES -------- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.6;
+    padding-bottom: 50px;
+  }
+
+  /* -------- NAVIGATION BAR -------- */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg);
+    padding: 12px 22px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+  }
+  .navbar a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+  .navbar a.active {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  /* -------- HERO BANNER -------- */
+  .hero-banner {
+    background: var(--orange);
+    color: #090909;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .hero-banner h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .hero-banner p {
+    opacity: 0.95;
+  }
+
+  /* -------- FORM CONTAINER -------- */
+  .quote-wrap {
+    max-width: 820px;
+    margin: -40px auto 40px;
+    padding: 28px;
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  input[type="text"], input[type="tel"], input[type="email"], select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  /* -------- COURSE SELECTION -------- */
+  h2.section-title {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+
+  .courses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .course-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .course-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  /* -------- BUTTONS -------- */
+  .btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-calc {
+    background: var(--blue);
+    color: #fff;
+    width: 100%;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  /* -------- MESSAGES -------- */
+  .error, .success {
+    display: none;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .error {
+    background: #fff0f0;
+    color: #a63a2a;
+    border: 1px solid rgba(166, 58, 42, 0.15);
+  }
+  .success {
+    background: #f0fff4;
+    color: #166534;
+    border: 1px solid rgba(22, 101, 52, 0.1);
+  }
+
+  /* -------- SUMMARY BOX -------- */
+  .summary {
+    background: #fafafa;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-top: 14px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+  .summary-row.total {
+    font-weight: 800;
+    color: var(--blue);
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    padding-top: 12px;
+  }
+
+  /* -------- FOOTER -------- */
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  @media(max-width:720px){
+    .courses { grid-template-columns: 1fr; }
+    .hero-banner h1 { font-size: 22px; }
+  }
+  </style>
+</head>
+
+<body>
+  <!-- -------------------- NAVIGATION -------------------- -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="logo">
+      <img src="images/logo.jpg" alt="Empowering the Nation logo" width="34" height="34">
+      <span>Empowering the Nation</span>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="course.html">Our Courses</a></li>
+      <li><a href="apply.html">Apply</a></li>
+      <li><a href="quote.html" class="active">Quote</a></li>
+      <li><a href="contactus.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- -------------------- HERO BANNER -------------------- -->
+  <section class="hero-banner" role="banner">
+    <h1><strong>Calculate Your Course Quote & Select</strong></h1>
+    <p style="color:#0b0b0b; font-weight:600;">Easily calculate your quote for six-month or six-week courses with Empowering the Nation.</p>
+  </section>
+
+  <!-- -------------------- MAIN CONTENT -------------------- -->
+  <main class="quote-wrap" aria-live="polite">
+    <div id="formError" class="error" role="alert"></div>
+    <div id="formSuccess" class="success" role="status"></div>
+
+    <!-- -------------------- FORM -------------------- -->
+    <form id="quoteForm" novalidate>
+      <h2>Customer Details</h2>
+
+      <label for="fullName">Full Name</label>
+      <input id="fullName" type="text" placeholder="e.g. Nomsa Khumalo" required>
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" placeholder="e.g. 0712345678" pattern="[0-9+\s()-]{7,20}" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+
+      <!-- ------------- SIX-MONTH COURSES ------------- -->
+      <h2 class="section-title">Six-Month Courses</h2>
+      <div class="courses">
+        <div class="course-card">
+          <input id="c1" type="checkbox" class="course" data-title="First Aid" data-price="1500">
+          <div class="course-info"><span>First Aid</span><span>R1500</span></div>
+        </div>
+        <div class="course-card">
+          <input id="c2" type="checkbox" class="course" data-title="Sewing" data-price="1500">
+          <div class="course-info"><span>Sewing</span><span>R1500</span></div>
+        </div>
+        <div class="course-card">
+          <input id="c3" type="checkbox" class="course" data-title="Cooking" data-price="1500">
+          <div class="course-info"><span>Cooking</span><span>R1500</span></div>
+        </div>
+        <div class="course-card">
+          <input id="c4" type="checkbox" class="course" data-title="Landscaping" data-price="1500">
+          <div class="course-info"><span>Landscaping</span><span>R1500</span></div>
+        </div>
+      </div>
+
+      <!-- ------------- SIX-WEEK COURSES ------------- -->
+      <h2 class="section-title">Six-Week Courses</h2>
+      <div class="courses">
+        <div class="course-card">
+          <input id="c5" type="checkbox" class="course" data-title="Child Minding" data-price="750">
+          <div class="course-info"><span>Child Minding</span><span>R750</span></div>
+        </div>
+        <div class="course-card">
+          <input id="c6" type="checkbox" class="course" data-title="Cooking Basics" data-price="750">
+          <div class="course-info"><span>Cooking Basics</span><span>R750</span></div>
+        </div>
+        <div class="course-card">
+          <input id="c7" type="checkbox" class="course" data-title="Gardening Maintenance" data-price="750">
+          <div class="course-info"><span>Gardening Maintenance</span><span>R750</span></div>
+        </div>
+        <div class="course-card">
+          <input id="c8" type="checkbox" class="course" data-title="Life Skills" data-price="750">
+          <div class="course-info"><span>Life Skills</span><span>R750</span></div>
+        </div>
+      </div>
+
+      <!-- Calculate button -->
+      <button type="button" class="btn btn-calc" id="calculateBtn">
+        <strong style="color:black;">Calculate Course Quote & Select</strong>
+      </button>
+
+      <!-- Summary (appears after calculation) -->
+      <div id="summary" class="summary" style="display:none;">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">R0.00</span></div>
+        <div class="summary-row"><span>Discount</span><span id="discount">0%</span></div>
+        <div class="summary-row"><span>VAT (15%)</span><span id="vat">R0.00</span></div>
+        <div class="summary-row total"><span>Total (Incl. VAT)</span><span id="total">R0.00</span></div>
+      </div>
+    </form>
+  </main>
+
+  <!-- -------------------- FOOTER -------------------- -->
+  <footer>
+    &copy; 2025 Empowering the Nation — Skills that open doors™
+  </footer>
+
+  <!-- -------------------- JAVASCRIPT -------------------- -->
+  <script>
+  (function(){
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+    const fmt = n => 'R' + n.toFixed(2);
+
+    const calcBtn = qs('#calculateBtn');
+    const errorBox = qs('#formError');
+    const successBox = qs('#formSuccess');
+    const summary = qs('#summary');
+
+    function validateForm(){
+      const name = qs('#fullName').value.trim();
+      const phone = qs('#phone').value.trim();
+      const email = qs('#email').value.trim();
+
+      if(!name || !phone || !email){
+        errorBox.textContent = 'Please fill in all required fields.';
+        errorBox.style.display = 'block';
+        successBox.style.display = 'none';
+        return false;
+      }
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        errorBox.textContent = 'Please enter a valid email address.';
+        errorBox.style.display = 'block';
+        successBox.style.display = 'none';
+        return false;
+      }
+      return true;
+    }
+
+    calcBtn.addEventListener('click', function(){
+      if(!validateForm()) return;
+
+      const selected = qsa('.course:checked');
+      if(selected.length === 0){
+        errorBox.textContent = 'Please select at least one course.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      const selectedCourses = selected.map(chk => ({
+        title: chk.dataset.title,
+        price: parseFloat(chk.dataset.price)
+      }));
+
+      let subtotal = selectedCourses.reduce((sum, c) => sum + c.price, 0);
+
+      let discountRate = 0;
+      if(selected.length === 2) discountRate = 0.05;
+      else if(selected.length === 3) discountRate = 0.10;
+      else if(selected.length >= 4) discountRate = 0.15;
+
+      const discountedTotal = subtotal * (1 - discountRate);
+      const vat = discountedTotal * 0.15;
+      const total = discountedTotal + vat;
+
+      qs('#subtotal').textContent = fmt(subtotal);
+      qs('#discount').textContent = (discountRate * 100) + '%';
+      qs('#vat').textContent = fmt(vat);
+      qs('#total').textContent = fmt(total);
+
+      summary.style.display = 'block';
+      errorBox.style.display = 'none';
+
+      const customer = {
+        name: qs('#fullName').value.trim(),
+        phone: qs('#phone').value.trim(),
+        email: qs('#email').value.trim(),
+        courses: selectedCourses,
+        total: total
+      };
+
+      console.log('Consultant Request Sent:', customer);
+
+      successBox.innerHTML = `
+        Thank you, <strong>${customer.name}</strong>! 
+        Your quote has been calculated and a consultant will contact you soon at 
+        <strong>${customer.email}</strong> or <strong>${customer.phone}</strong> 
+        regarding your selected course(s): 
+        <em>${customer.courses.map(c=>c.title).join(', ')}</em>.
+      `;
+      successBox.style.display = 'block';
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apply now to Empowering the Nation's training programs and start building your future." />
+  <meta name="keywords" content="Apply, Courses, Empowering the Nation, Training, Education" />
+  <meta name="author" content="Empowering the Nation" />
+  <title>Apply Now | Empowering the Nation</title>
+  <link rel="stylesheet" href="css/style_apply.css" />
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="_images/logo_.jpg" alt="Empowering the Nation Logo" width="34" height="34" />
+      <span>Empowering the Nation</span>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="course.html">Our Courses</a></li>
+      <li><a href="apply.html" class="active">Apply</a></li>
+      <li><a href="quote.html">Quote</a></li>
+      <li><a href="contactus.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- BROWN BANNER -->
+  <section class="hero"></section>
+
+  <!-- APPLICATION FORM -->
+  <section class="apply-box">
+    <h1>Apply Now</h1>
+    <p>Take the first step toward building your future.</p>
+
+    <form id="applyForm">
+      <input type="text" placeholder="Full Name" required />
+      <input type="tel" placeholder="Phone Number" required />
+      <input type="email" placeholder="Email Address" required />
+
+     <!-- COURSE DROPDOWN -->
+<label for="course">Select Course</label>
+<select id="course" required>
+  <option value="">Select Course</option>
+
+  <!-- Six-Month Courses -->
+  <optgroup label="Six-Month Courses">
+    <option value="firstaid">First Aid — R1500</option>
+    <option value="sewing">Sewing — R1500</option>
+    <option value="landscaping">Landscaping — R1500</option>
+    <option value="lifeskills">Life Skills — R1500</option>
+  </optgroup>
+
+  <!-- Six-Week Short Courses -->
+  <optgroup label="Six-Week Courses">
+    <option value="childminding">Child Minding — R750</option>
+    <option value="gardenmaintenance">Garden Maintenance — R750</option>
+    <option value="cleaning">Cleaning — R750</option>
+    <option value="cooking">Cooking — R750</option>
+  </optgroup>
+</select>
+
+      <!-- LOCATIONS -->
+      <h3>Preferred Location</h3>
+      <div class="locations">
+        <label><input type="checkbox" name="location" value="braamfontein" /> Braamfontein</label>
+        <label><input type="checkbox" name="location" value="sandton" /> Sandton</label>
+        <label><input type="checkbox" name="location" value="alexandra" /> Alexandra</label>
+        <label><input type="checkbox" name="location" value="diepsloot" /> Diepsloot</label>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Empowering the Nation — Skills that open doors™
+  </footer>
+
+  <script>
+    // Simple form submission placeholder
+    document.getElementById('applyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Application submitted successfully!');
+    });
+  </script>
+</body>
+</html>
